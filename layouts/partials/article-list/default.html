@@ -1,0 +1,18 @@
+{{- /*
+    Site override of the theme's list card.
+    Link posts show their comment inline on list pages (Daring Fireball style);
+    normal posts render exactly as the theme does.
+*/ -}}
+{{ if .Params.link }}
+<article class="article-link-post">
+    {{ partial "article/components/details" . }}
+    <section class="article-content">
+        {{ .Content }}
+    </section>
+</article>
+{{ else }}
+{{ $image := partialCached "helper/image" (dict "Context" . "Type" "articleList") .RelPermalink "articleList" }}
+<article class="{{ if $image.exists }}has-image{{ end }}">
+    {{ partial "article/components/header" . }}
+</article>
+{{ end }}

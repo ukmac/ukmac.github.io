@@ -1,1 +1,62 @@
 /* Place your custom SCSS in HUGO_SITE_FOLDER/assets/scss/custom.scss */
+
+/* ---------- Link posts (Daring Fireball style) ---------- */
+
+/* Specific enough to beat the theme's per-card nth-child label colours */
+.article-category a.article-category--link,
+.article-list .article-link-post .article-category a.article-category--link {
+    background: #2f6f9f;
+    color: #fff;
+}
+
+.article-title--external .article-title__arrow {
+    color: var(--accent-color);
+    font-weight: 400;
+}
+
+.article-link-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .article-link-meta__domain {
+        opacity: 0.8;
+    }
+
+    .article-link-meta__permalink {
+        color: var(--accent-color);
+        font-size: 1.6rem;
+        line-height: 1;
+        text-decoration: none;
+    }
+}
+
+/* Card on the homepage / list pages: title + comment, no cover image */
+.article-list .article-link-post {
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+
+    .article-details {
+        padding-bottom: 0;
+    }
+
+    .article-title {
+        font-size: 2rem;
+    }
+
+    .article-content {
+        color: var(--card-text-color-main);
+        padding-top: 20px;
+        padding-bottom: var(--card-padding);
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+}

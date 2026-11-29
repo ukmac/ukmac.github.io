@@ -1,0 +1,87 @@
+{{- /*
+    Site override of the theme's details partial.
+    Adds "link posts" (Daring Fireball style): when a page has a `link:` param,
+    the title points at that external URL and a ∞ permalink goes to the post itself.
+*/ -}}
+{{- $page := . -}}
+{{- $external := .Params.link -}}
+<div class="article-details{{ if $external }} article-details--link{{ end }}">
+    {{ if $external }}
+    <header class="article-category">
+        {{ with site.GetPage "/link" }}
+            <a href="{{ .RelPermalink }}" class="article-category--link">Link</a>
+        {{ end }}
+    </header>
+    {{ else if .Params.categories }}
+    <header class="article-category">
+        {{ range (.GetTerms "categories") }}
+            <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="background-color: {{ .background }}; color: {{ .color }};"{{ end }}>
+                {{ .LinkTitle }}
+            </a>
+        {{ end }}
+    </header>
+    {{ end }}
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            {{- if $external -}}
+            <a href="{{ $external }}" class="article-title--external" rel="noopener">
+                {{- .Title }} <span class="article-title__arrow" aria-hidden="true">→</span>
+            </a>
+            {{- else -}}
+            <a href="{{ .RelPermalink }}">
+                {{- .Title -}}
+            </a>
+            {{- end -}}
+        </h2>
+
+        {{ with .Params.description }}
+        <h3 class="article-subtitle">
+            {{ . }}
+        </h3>
+        {{ end }}
+    </div>
+
+    {{ $showReadingTime := .Params.readingTime | default (.Site.Params.article.readingTime) }}
+    {{ $showDate := not .Date.IsZero }}
+    {{ $showFooter := or $showDate $showReadingTime $external }}
+    {{ if $showFooter }}
+    <footer class="article-time">
+        {{ if $showDate }}
+            <div>
+                {{ partial "helper/icon" "date" }}
+                <time class="article-time--published">
+                    {{- .Date.Format (or .Site.Params.dateFormat.published "Jan 02, 2006") -}}
+                </time>
+            </div>
+        {{ end }}
+
+        {{ if $external }}
+            <div class="article-link-meta">
+                <span class="article-link-meta__domain">{{ (urls.Parse $external).Host | strings.TrimPrefix "www." }}</span>
+                <a href="{{ $page.RelPermalink }}" class="article-link-meta__permalink" title="Permalink">∞</a>
+            </div>
+        {{ end }}
+
+        {{ if $showReadingTime }}
+            <div>
+                {{ partial "helper/icon" "clock" }}
+                <time class="article-time--reading">
+                    {{ T "article.readingTime" .ReadingTime }}
+                </time>
+            </div>
+        {{ end }}
+    </footer>
+    {{ end }}
+
+    {{ if .IsTranslated }}
+        <footer class="article-translations">
+            {{ partial "helper/icon" "language" }}
+            <div>
+                {{ range .Translations }}
+                    <a href="{{ .Permalink }}" class="link">{{ .Language.Label }}</a>
+                {{ end }}
+            </div>
+        </footer>
+    {{ end }}
+</div>

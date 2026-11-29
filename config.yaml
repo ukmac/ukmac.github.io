@@ -31,6 +31,7 @@ enableRobotsTXT: true
 permalinks:
     post: /p/:slug/
     page: /:slug/
+    link: /l/:slug/
 
 rssFullContent: false
 outputs:
@@ -42,8 +43,11 @@ outputFormats:
         mediatype: "application/rss"
         baseName: "feed"
 params:
+    # Link posts (content/link) appear in the homepage stream alongside posts.
+    # Remove "link" to keep them only on /link/ and its own feed.
     mainSections:
         - post
+        - link
     featuredImageField: image
 
         

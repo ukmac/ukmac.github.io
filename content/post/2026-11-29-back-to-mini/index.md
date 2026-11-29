@@ -1,6 +1,6 @@
 ---
 title: Going back to Mini....
-slug: 
+slug: going-back-to-mini
 description: 
 date: "2026-11-29T00:00:00Z"
 image: 

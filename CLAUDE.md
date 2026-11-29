@@ -15,7 +15,7 @@ When Scott asks to write or create a new post, follow this process:
    - **Images / embeds** (optional): file paths for images (the first can be the cover), Strava/YouTube embed code
 2. **Create the post** as a page bundle using the template in `archetypes/post/index.md`:
    - Folder: `content/post/YYYY-MM-DD-short-slug/index.md` (today's date unless told otherwise)
-   - Front matter: `title`, empty `slug:` and `description:`, quoted `date: "YYYY-MM-DDTHH:MM:SSZ"`, `image:` (cover filename in the bundle or empty), `categories:` list, `tags:` list (omit the `tags:` block if none)
+   - Front matter: `title`, `slug:` set to a short kebab-case slug (empty slugs fall back to the title, so punctuation like "...." ends up in the URL), and `description:`, quoted `date: "YYYY-MM-DDTHH:MM:SSZ"`, `image:` (cover filename in the bundle or empty), `categories:` list, `tags:` list (omit the `tags:` block if none)
    - Copy any images into the post folder and reference them by filename
    - Embeds go inside `{{< rawhtml >}} ... {{< /rawhtml >}}` (Goldmark `unsafe` is off)
    - End with the `## Daily Links` table only if links were given

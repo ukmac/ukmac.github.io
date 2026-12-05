@@ -1,0 +1,49 @@
+{{- /*
+    Site override of the theme's pagination.
+    Shows the first and last pages plus a run of 7 pages around the current
+    one (it slides in at either end, so page 1 shows 1–7). Each gap becomes a "…" link that jumps to the middle of the
+    pages it hides (a single hidden page is shown as a number instead).
+*/ -}}
+{{ $p := .Paginator }}
+{{ if gt $p.TotalPages 1 }}
+    {{ $window := 3 }}
+    {{ $cur := $p.PageNumber }}
+    {{ $last := $p.TotalPages }}
+    {{ $pagers := $p.Pagers }}
+    {{- /* Always show (2 × window + 1) pages: slide the window in at either end */ -}}
+    {{ $size := add (mul $window 2) 1 }}
+    {{ $from := math.Max 1 (math.Min (sub $cur $window) (sub $last (sub $size 1))) }}
+    {{ $to := math.Min $last (add $from (sub $size 1)) }}
+    <nav class='pagination'>
+        {{ $gapStart := 0 }}
+        {{ range $pagers }}
+            {{ $n := .PageNumber }}
+            {{ $show := or (eq $n 1) (eq $n $last) (and (ge $n $from) (le $n $to)) }}
+            {{ if not $show }}
+                {{ if eq $gapStart 0 }}{{ $gapStart = $n }}{{ end }}
+            {{ else }}
+                {{ if ne $gapStart 0 }}
+                    {{ $gapEnd := sub $n 1 }}
+                    {{ if eq $gapStart $gapEnd }}
+                        {{ with index $pagers (sub $gapStart 1) }}
+                            <a class='page-link' href='{{ .URL }}'>{{ .PageNumber }}</a>
+                        {{ end }}
+                    {{ else }}
+                        {{ $mid := div (add $gapStart $gapEnd) 2 }}
+                        {{ with index $pagers (sub $mid 1) }}
+                            <a class='page-link dots' href='{{ .URL }}' title='Page {{ .PageNumber }}'>&hellip;</a>
+                        {{ end }}
+                    {{ end }}
+                    {{ $gapStart = 0 }}
+                {{ end }}
+                {{ if eq $n $cur }}
+                    <span class='page-link current'>{{ $n }}</span>
+                {{ else }}
+                    {{- /* Outermost pages of the run are hidden on phones (custom.scss) */ -}}
+                    {{ $edge := and (or (eq $n $from) (eq $n $to)) (ne $n 1) (ne $n $last) }}
+                    <a class='page-link{{ if $edge }} page-edge{{ end }}' href='{{ .URL }}'>{{ $n }}</a>
+                {{ end }}
+            {{ end }}
+        {{ end }}
+    </nav>
+{{ end }}

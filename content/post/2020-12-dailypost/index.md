@@ -10,7 +10,6 @@ aliases:
     /2020/11/daily-post/
     /posts/2019-11-01-rofl/
     /pages/viewpage.action/
-    /page/2/
     /2016/02/294/
     /2021/08/daily-post/
     /2021/05/cellebrite-flaws/

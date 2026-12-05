@@ -60,3 +60,27 @@
         }
     }
 }
+
+// Pagination: narrower links so more page numbers fit on one row
+// (see layouts/partials/pagination.html)
+.pagination {
+    justify-content: center;
+
+    .page-link {
+        padding: 14px 15px;
+
+        @media (max-width: 767px) {
+            padding: 12px 11px;
+        }
+
+        &.page-edge {
+            @media (max-width: 479px) {
+                display: none;
+            }
+        }
+
+        &:hover:not(.current) {
+            background-color: var(--card-background-selected);
+        }
+    }
+}

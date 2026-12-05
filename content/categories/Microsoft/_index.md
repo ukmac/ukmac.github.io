@@ -1,7 +1,7 @@
 ---
 title: "Microsoft"
 description: "Microsoft news and updates"
-slug: "apple"
+slug: "microsoft"
 image: "microsoft.jpg"
 style:
     background: "#66ccff"
